@@ -1,0 +1,16 @@
+# Only the code goes to Vercel: no local database, workbooks, caches or tooling.
+.venv/
+**/__pycache__/
+*.pyc
+*.sqlite3
+*.sqlite3-*
+*.xlsb
+*.xlsx
+*.xlsm
+.cache/
+media/
+staticfiles/
+docs/
+.github/
+.env
+.env.*

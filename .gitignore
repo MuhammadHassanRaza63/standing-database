@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+*.sqlite3-*
+.cache/
+media/
+staticfiles/
+.env
+.vercel/
+.vercel
+
+# Data stays out of the (public) repo
+*.xlsb
+*.xlsx
+*.xlsm
+.github/modernize/

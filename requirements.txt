@@ -1,0 +1,6 @@
+Django>=5.2,<6.0
+pyxlsb>=1.0.10
+openpyxl>=3.1
+# PostgreSQL driver (Vercel / production) and static files from the app
+psycopg[binary]>=3.2
+whitenoise>=6.7
