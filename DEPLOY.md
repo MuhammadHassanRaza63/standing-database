@@ -6,14 +6,14 @@ Workbook imports run from your own computer into that database, because an
 import takes minutes and the upload page has been removed.
 
 ```
-Browser ──► Vercel (Django, region bom1/Mumbai) ──► PostgreSQL (Neon, Mumbai)
+Browser ──► Vercel (Django, region iad1/Washington) ──► PostgreSQL (Neon, us-east-2)
                                                         ▲
 Your PC: deploy\setup-cloud-db.ps1 (migrate + import) ──┘
 ```
 
 ## 1. Create the PostgreSQL database (once)
 
-Use either option. Pick the **Mumbai (ap-south-1)** region so it sits next to the Vercel function.
+Use either option. The Vercel function region in `vercel.json` must sit next to the database region (Neon us-east-2 → Vercel `iad1`; Neon ap-south-1 → Vercel `bom1`).
 
 - **Vercel dashboard → Storage → Create → Neon (Postgres)**. Connect it to the project; Vercel
   adds `DATABASE_URL` to the project's environment variables automatically.
@@ -70,7 +70,7 @@ Open the `https://<project>.vercel.app` address and sign in with the admin from 
 | File | Purpose |
 |---|---|
 | `api/index.py` | Vercel entry point. Loads Django's WSGI app. |
-| `vercel.json` | Sends every URL to Django. Region `bom1` (Mumbai), 60 s limit, bundles `apps/` and `config/`. |
+| `vercel.json` | Sends every URL to Django. Region `iad1` (next to Neon us-east-2), 60 s limit, bundles `apps/` and `config/`. |
 | `.python-version` | Python 3.12 on Vercel. Tests pass on 3.12. |
 | `.vercelignore` | Keeps the local database, workbooks, `.venv` and caches out of the upload. |
 | `requirements.txt` | Adds `psycopg` (PostgreSQL) and `whitenoise` (CSS/JS/images). |
